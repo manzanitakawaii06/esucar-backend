@@ -30,6 +30,9 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/ping", "/api/auth/**", "/error").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/materiales").hasRole("DOCENTE")
+                .requestMatchers(HttpMethod.POST, "/api/mensajes").hasRole("ESTUDIANTE")
+                .requestMatchers(HttpMethod.POST, "/api/mensajes/*/respuesta").hasRole("DOCENTE")
+                .requestMatchers(HttpMethod.POST, "/api/progreso/*").hasRole("ESTUDIANTE")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
